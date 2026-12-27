@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
+  <img src="assets/banner_chip.png" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
 </p>
 
 <img src="assets/mascot.svg" align="right" width="200" alt="Chip mascot">
 
-## 👋 Hi there, I'm Khoi Nguyen
+### 👋 Hi there, I'm Khoi Nguyen
 
 I turn RTL into layouts, then try hard to prove they are right. My focus is **Synthesis** and **Physical Design**: floorplan, power plan, placement, CTS, routing, STA, and physical verification. I also design digital IPs, and RF and analog blocks.
 
@@ -15,7 +15,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
   <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
 </p>
 
-## 📚 Currently exploring
+### 📚 Currently exploring
 
 CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
 
