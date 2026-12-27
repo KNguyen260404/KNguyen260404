@@ -21,7 +21,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 |---|---|
 | 🥉 **Third Prize**, university-level Student Scientific Research | [**DES_IP**](https://github.com/KNguyen260404/DES_IP): DES encryption IP core |
 | 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
-| 🎓 **Graduation thesis, 9.2 / 10** | **ASCON** lightweight cryptography |
+| 🎓 **Graduation thesis, 9.2 / 10** | [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP): *Research and Design of a High-Performance ASCON Encryption Core Using ASIC Technology*<br>(Nghiên cứu và thiết kế lõi mã hóa ASCON hiệu năng cao sử dụng công nghệ ASIC) |
 
 ---
 
@@ -49,7 +49,7 @@ Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF,
 
 | IP | Function | Clock | Encrypt throughput | Die | Setup / hold WNS, 9 corners |
 |---|---|---:|---:|---:|---:|
-| [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP) | Ascon-128 AEAD, Hash, XOF | 150 MHz | 1,373 Mbps | 370 × 370 µm | +0.213 / +0.065 ns |
+| [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP) 🎓 | Ascon-128 AEAD, Hash, XOF | 150 MHz | 1,373 Mbps | 370 × 370 µm | +0.213 / +0.065 ns |
 | [**DES_IP**](https://github.com/KNguyen260404/DES_IP) 🥉 | DES encrypt / decrypt | 150 MHz | 534 Mbps | 210 × 210 µm | +0.431 / +0.176 ns |
 | [**AES_IP**](https://github.com/KNguyen260404/AES_IP) | AES-128 encrypt / decrypt | 62.5 MHz (target) | 667 Mbps (target) | 530 × 530 µm | 🚧 Routing in progress |
 
