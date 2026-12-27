@@ -15,12 +15,13 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 
 ---
 
-## 🏆 Awards
+## 🏆 Awards and academics
 
-| Award | Project |
+| Achievement | Project |
 |---|---|
 | 🥉 **Third Prize**, university-level Student Scientific Research | [**DES_IP**](https://github.com/KNguyen260404/DES_IP): DES encryption IP core |
 | 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
+| 🎓 **Graduation thesis, 9.2 / 10** | **ASCON** lightweight cryptography |
 
 ---
 
