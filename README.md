@@ -1,41 +1,87 @@
-### 👋 Hi there, I’m Khoi Nguyen
+<p align="center">
+  <img src="assets/banner.svg" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
+</p>
 
-🔍 I'm passionate about **Synthesis**, and **Physical Design**.
+<p align="center">
+  <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-22d3ee?style=flat-square" alt="SkyWater 130nm">
+  <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-34d399?style=flat-square" alt="RTL to GDSII">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%202%20crypto%20IPs-f472b6?style=flat-square" alt="1 SoC and 2 crypto IPs">
+  <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-fbbf24?style=flat-square" alt="690 Physical Design Q and A">
+</p>
 
-💡 I’m currently learning and working on:
-- CMOS circuits
-- Digital Systems
-- Digital Integrated Circuit (IC) Design
-- Computer Architecture
-- ASIC/FPGA design flow
+### 👋 Hi there, I'm Khoi Nguyen
 
-🛠️ Tools & Technologies I use:
-- Open-source EDA: `Cadence Innovus`,`OpenLane`,`LibreLane`,`Icarus Verilog`, `GTKWave`, ...
-- RTL design & simulation using Verilog
-- Using technology SkyWater130nm
-- Basic understanding of backend design flow (Synthesis → Floorplanning → CTS → Placement & Routing → GDSII)
+I turn RTL into layouts, then try hard to prove they are right. My focus is **Synthesis** and **Physical Design**: floorplan, power plan, placement, CTS, routing, STA, and physical verification. I also design digital IPs, and RF and analog blocks.
 
-💻 Programming & HDL Languages:
-- `C / C++`
-- `Python`
-- `Verilog`
+---
 
-🚀 Featured Projects:
-- **High-Performance Cryptography on GPU**  
-  *"Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU"*  
-  → Research-level project focused on lightweight cryptography (ASCON), CUDA/Tensor Core optimization, and secure video streaming.  
+## 🏆 Awards
 
-- **Open-Source RF IC Design**  
-  *"Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools"*  
-  → Designing analog RF blocks using open-source EDA tools, targeting wireless communication systems.  
+| Award | Project |
+|---|---|
+| 🥉 **Third Prize**, university-level Student Scientific Research | [**DES_IP**](https://github.com/KNguyen260404/DES_IP): DES encryption IP core |
+| 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
 
-- **CAN Bus Security Chip for Smart Cities**  
-  *"Design of CAN Bus Attack Detection Chip on Cars"*  
-  → Awarded **Promising Project** at the 2nd Smart City IC Design Contest. Focused on automotive security via hardware-level CAN bus intrusion detection.
+---
 
-📚 Always learning and experimenting with new ideas in VLSI and hardware design.
+## 🚀 Flagship: Raven, a RISC-V mixed-signal SoC on Sky130
 
-<!---
-KNguyen260404/KNguyen260404 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools, from RTL to a full-chip GDS with pad ring. Every analog block was designed from the transistor up.
+
+<p align="center">
+  <img src="assets/raven_chip.png" alt="Full-chip layout of Raven on Sky130 with 51 pads" width="85%">
+</p>
+
+| | |
+|---|---|
+| **What is inside** | PicoRV32 CPU, 1 KB SRAM, two 8-bit SAR ADCs, 8-bit DAC, 50 MHz PLL, LDO, bandgap, 3 clock sources, 51 pads |
+| **Die** | 1940 × 1341 µm (2.60 mm²) |
+| **Timing** | 50 MHz, setup and hold met at all 9 corners |
+| **Verification** | Chip-level LVS clean; 0 antenna, 0 detail-route DRC; RTL-to-netlist LEC equivalent; gate-level simulation passed |
+| **Still open** | Foundry signoff DRC and waivers. Not taped out |
+
+---
+
+## 🔐 Crypto IP cores: RTL to GDSII on Sky130
+
+Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
+
+| IP | Function | Clock | Encrypt throughput | Die | Setup / hold WNS, 9 corners |
+|---|---|---:|---:|---:|---:|
+| [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP) | Ascon-128 AEAD, Hash, XOF | 150 MHz | 1,373 Mbps | 370 × 370 µm | +0.213 / +0.065 ns |
+| [**DES_IP**](https://github.com/KNguyen260404/DES_IP) 🥉 | DES encrypt / decrypt | 150 MHz | 534 Mbps | 210 × 210 µm | +0.431 / +0.176 ns |
+| [**AES_IP**](https://github.com/KNguyen260404/AES_IP) | AES-128 encrypt / decrypt | 62.5 MHz (target) | 667 Mbps (target) | 530 × 530 µm | 🚧 Routing in progress |
+
+ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent**, and **0** mismatches in post-route gate-level simulation.
+
+📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md)
+
+---
+
+## 🧩 More projects
+
+- **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
+- **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Related repo: [TinyML_openlane_architecture](https://github.com/KNguyen260404/TinyML_openlane_architecture), a hardware Random Forest for the same task.
+- **Open-Source RF IC Design**: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
+- **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
+- **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
+- **[CPU_32bit_verilog](https://github.com/KNguyen260404/CPU_32bit_verilog)**: 5-stage pipelined RV32I processor.
+- **[Smart_parking_system_verilog](https://github.com/KNguyen260404/Smart_parking_system_verilog)**: digital parking controller in Verilog.
+
+---
+
+## 🛠️ Toolbox
+
+| Area | Tools |
+|---|---|
+| **RTL to GDSII** | Cadence Innovus, OpenLane, LibreLane, OpenROAD, Yosys |
+| **Timing and verification** | OpenSTA, Magic, KLayout, Netgen, ABC (LEC) |
+| **Simulation** | Icarus Verilog, GTKWave |
+| **Analog and RF** | Cadence Virtuoso, ngspice |
+| **Languages** | Verilog, C / C++, Python, Tcl |
+
+## 📚 Currently exploring
+
+CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
+
+<p align="center"><i>Always learning and experimenting with new ideas in VLSI and hardware design.</i></p>
