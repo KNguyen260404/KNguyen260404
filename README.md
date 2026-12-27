@@ -1,19 +1,25 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
+  <img src="assets/banner.png" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-22d3ee?style=flat-square" alt="SkyWater 130nm">
-  <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-34d399?style=flat-square" alt="RTL to GDSII">
-  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%202%20crypto%20IPs-f472b6?style=flat-square" alt="1 SoC and 2 crypto IPs">
-  <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-fbbf24?style=flat-square" alt="690 Physical Design Q and A">
-</p>
+<img src="assets/mascot.svg" align="right" width="200" alt="Chip mascot">
 
-### 👋 Hi there, I'm Khoi Nguyen
+## 👋 Hi there, I'm Khoi Nguyen
 
 I turn RTL into layouts, then try hard to prove they are right. My focus is **Synthesis** and **Physical Design**: floorplan, power plan, placement, CTS, routing, STA, and physical verification. I also design digital IPs, and RF and analog blocks.
 
----
+<p>
+  <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-06b6d4?style=for-the-badge&labelColor=1b0b3b" alt="SkyWater 130nm">
+  <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-7c3aed?style=for-the-badge&labelColor=1b0b3b" alt="RTL to GDSII">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%202%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="1 SoC and 2 crypto IPs">
+  <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
+</p>
+
+## 📚 Currently exploring
+
+CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
+
+<br clear="right">
 
 ## 🏆 Awards and academics
 
@@ -23,8 +29,6 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 | 🥉 **Third Prize**, university-level Student Scientific Research | *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools* |
 | 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
 | 🎓 **Graduation thesis, 9.2 / 10** | [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP): *Research and Design of a High-Performance ASCON Encryption Core Using ASIC Technology*<br>(Nghiên cứu và thiết kế lõi mã hóa ASCON hiệu năng cao sử dụng công nghệ ASIC) |
-
----
 
 ## 🚀 Flagship: Raven, a RISC-V mixed-signal SoC on Sky130
 
@@ -42,8 +46,6 @@ The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools
 | **Verification** | Chip-level LVS clean; 0 antenna, 0 detail-route DRC; RTL-to-netlist LEC equivalent; gate-level simulation passed |
 | **Still open** | Foundry signoff DRC and waivers. Not taped out |
 
----
-
 ## 🔐 Crypto IP cores: RTL to GDSII on Sky130
 
 Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
@@ -58,8 +60,6 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 
 📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md)
 
----
-
 ## 🧩 More projects
 
 - **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
@@ -69,8 +69,6 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
 - **[CPU_32bit_verilog](https://github.com/KNguyen260404/CPU_32bit_verilog)**: 5-stage pipelined RV32I processor.
 - **[Smart_parking_system_verilog](https://github.com/KNguyen260404/Smart_parking_system_verilog)**: digital parking controller in Verilog.
-
----
 
 ## 🛠️ Toolbox
 
@@ -82,8 +80,16 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 | **Analog and RF** | Cadence Virtuoso, ngspice |
 | **Languages** | Verilog, C / C++, Python, Tcl, Perl, AWK |
 
-## 📚 Currently exploring
+## 📊 Stats
 
-CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=KNguyen260404&theme=radical" alt="Contributions in the last year" width="98%">
+</p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=KNguyen260404&theme=radical&hide_border=true" alt="Contribution streak" height="180">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=KNguyen260404&theme=radical" alt="Top languages by repository" height="180">
+</p>
 
 <p align="center"><i>Always learning and experimenting with new ideas in VLSI and hardware design.</i></p>
+
+<img src="assets/footer.svg" alt="" width="100%">
