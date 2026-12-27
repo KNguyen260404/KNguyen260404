@@ -74,7 +74,7 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 
 | Area | Tools |
 |---|---|
-| **RTL to GDSII** | Cadence Innovus, OpenLane, LibreLane, OpenROAD, Yosys |
+| **RTL to GDSII** | Cadence Innovus, Synopsys Fusion Compiler, OpenLane, LibreLane, OpenROAD, Yosys |
 | **Timing and verification** | OpenSTA, Magic, KLayout, Netgen, ABC (LEC) |
 | **Simulation** | Icarus Verilog, GTKWave |
 | **Analog and RF** | Cadence Virtuoso, ngspice |
