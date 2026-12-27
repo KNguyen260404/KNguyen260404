@@ -11,7 +11,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 <p>
   <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-06b6d4?style=for-the-badge&labelColor=1b0b3b" alt="SkyWater 130nm">
   <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-7c3aed?style=for-the-badge&labelColor=1b0b3b" alt="RTL to GDSII">
-  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%202%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="1 SoC and 2 crypto IPs">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="1 SoC and 3 crypto IPs">
   <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
 </p>
 
@@ -54,7 +54,7 @@ Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF,
 |---|---|---:|---:|---:|---:|
 | [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP) 🎓 | Ascon-128 AEAD, Hash, XOF | 150 MHz | 1,373 Mbps | 370 × 370 µm | +0.213 / +0.065 ns |
 | [**DES_IP**](https://github.com/KNguyen260404/DES_IP) 🥉 | DES encrypt / decrypt | 150 MHz | 534 Mbps | 210 × 210 µm | +0.431 / +0.176 ns |
-| [**AES_IP**](https://github.com/KNguyen260404/AES_IP) | AES-128 encrypt / decrypt | 62.5 MHz (target) | 667 Mbps (target) | 530 × 530 µm | 🚧 Routing in progress |
+| [**AES_IP**](https://github.com/KNguyen260404/AES_IP) | AES-128 encrypt / decrypt | 62.5 MHz | 667 Mbps | 530 × 530 µm | +0.004 / +0.139 ns |
 
 ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent**, and **0** mismatches in post-route gate-level simulation.
 
