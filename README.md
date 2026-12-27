@@ -62,7 +62,7 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 ## 🧩 More projects
 
 - **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
-- **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Related repo: [TinyML_openlane_architecture](https://github.com/KNguyen260404/TinyML_openlane_architecture), a hardware Random Forest for the same task.
+- **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Related repo: [CANBUS_IDS_SoC](https://github.com/KNguyen260404/CANBUS_IDS_SoC), a hardware Random Forest for the same task.
 - **Open-Source RF IC Design**: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
 - **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
