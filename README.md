@@ -20,6 +20,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 | Achievement | Project |
 |---|---|
 | 🥉 **Third Prize**, university-level Student Scientific Research | [**DES_IP**](https://github.com/KNguyen260404/DES_IP): DES encryption IP core |
+| 🥉 **Third Prize**, university-level Student Scientific Research | *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools* |
 | 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
 | 🎓 **Graduation thesis, 9.2 / 10** | [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP): *Research and Design of a High-Performance ASCON Encryption Core Using ASIC Technology*<br>(Nghiên cứu và thiết kế lõi mã hóa ASCON hiệu năng cao sử dụng công nghệ ASIC) |
 
@@ -63,7 +64,7 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 
 - **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
 - **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Related repo: [CANBUS_IDS_SoC](https://github.com/KNguyen260404/CANBUS_IDS_SoC), a hardware Random Forest for the same task.
-- **Open-Source RF IC Design**: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
+- **Open-Source RF IC Design** 🥉: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
 - **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
 - **[CPU_32bit_verilog](https://github.com/KNguyen260404/CPU_32bit_verilog)**: 5-stage pipelined RV32I processor.
