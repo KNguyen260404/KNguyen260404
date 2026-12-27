@@ -78,7 +78,7 @@ ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 | **Timing and verification** | OpenSTA, Magic, KLayout, Netgen, ABC (LEC) |
 | **Simulation** | Icarus Verilog, GTKWave |
 | **Analog and RF** | Cadence Virtuoso, ngspice |
-| **Languages** | Verilog, C / C++, Python, Tcl |
+| **Languages** | Verilog, C / C++, Python, Tcl, Perl, AWK |
 
 ## 📚 Currently exploring
 
