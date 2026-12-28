@@ -51,19 +51,20 @@ The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools
 It listens to a car's CAN bus, scores every frame with a hardware **Random Forest**, and raises an alarm when a CAN ID starts misbehaving. RTL to GDS on Sky130 with open-source tools.
 
 <p align="center">
-  <a href="https://github.com/KNguyen260404/CANBUS_IDS_SoC"><img src="assets/canbus_ids_soc.png" alt="Final layout of CANBUS_IDS_SoC on Sky130 with five SRAM macros" width="85%"></a>
+  <a href="https://github.com/KNguyen260404/CANBUS_IDS_SoC"><img src="assets/canbus_ids_soc.png" alt="Full-chip layout of CANBUS_IDS_SoC on Sky130 with 29 pads and five SRAM macros" width="85%"></a>
 </p>
 
 | | |
 |---|---|
 | **What is inside** | PicoRV32 CPU, listen-only CAN receiver, 21-tree Random Forest engine, alert aggregator, 5 SRAM macros (8 KB), SPI flash, UART, GPIO |
-| **Die** | 1875 × 1077 µm (2.02 mm²), about 26,800 logic cells |
-| **Timing** | 50 MHz, setup / hold WNS **+0.850 / +0.113 ns** over 9 corners |
-| **Clock tree** | Built by hand across five macros: 228 buffers, 2.27 ns worst latency at SS |
+| **Full chip** | 2620 × 1650 µm (4.32 mm²), 29 pads, power-on reset, fill, and seal ring |
+| **SoC core** | 1875 × 1077 µm (2.02 mm²), about 26,800 logic cells |
+| **Timing** | 50 MHz, setup / hold WNS **+0.258 / +0.055 ns** over 9 corners, measured through the pads |
+| **Clock tree** | Built by hand across five macros: 228 buffers, 3.58 ns worst latency at SS, where four flash-input flip-flops are delayed on purpose (useful skew) |
 | **Power** | 20.4 mW at TT, from gate-level activity |
-| **Verification** | **0** DRC, LVS, and antenna errors; LEC equivalent; post-route netlist boots from flash and flags a real attack exactly like the RTL |
+| **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; through the pads, the post-route netlist boots from flash and flags a real attack exactly like the RTL |
 | **Detection** | Early warning catches 311 of 318 attack bursts in the test set (Python model, matched by the RTL) |
-| **Still open** | No pad ring yet; clock skew at SS is 0.574 ns against a 0.40 ns target. Not taped out |
+| **Still open** | Clock latency and skew at SS exceed my own targets (2.5 and 0.40 ns), although timing is met. Foundry signoff DRC, SDF simulation, and dynamic IR drop are not done. Not taped out |
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/CANBUS_IDS_SoC/blob/main/README_CANBUS_IDS_SOC_FULL_CHIP.md)
 
