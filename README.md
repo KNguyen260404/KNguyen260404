@@ -48,7 +48,7 @@ The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools
 
 ## 🔐 Crypto IP cores: RTL to GDSII on Sky130
 
-Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
+Three IPs, one gated flow. Each IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
 
 | IP | Function | Clock | Encrypt throughput | Die | Setup / hold WNS, 9 corners |
 |---|---|---:|---:|---:|---:|
@@ -56,9 +56,9 @@ Three IPs, one gated flow. Each finished IP ships RTL, testbench, SDC, GDS, LEF,
 | [**DES_IP**](https://github.com/KNguyen260404/DES_IP) 🥉 | DES encrypt / decrypt | 150 MHz | 534 Mbps | 210 × 210 µm | +0.431 / +0.176 ns |
 | [**AES_IP**](https://github.com/KNguyen260404/AES_IP) | AES-128 encrypt / decrypt | 62.5 MHz | 667 Mbps | 530 × 530 µm | +0.004 / +0.139 ns |
 
-ASCON and DES are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent**, and **0** mismatches in post-route gate-level simulation.
+All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent**, and **0** mismatches in post-route gate-level simulation.
 
-📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md)
+📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md) · [AES](https://github.com/KNguyen260404/AES_IP/blob/main/README_AES_FULL_IP_CORE.md)
 
 ## 🧩 More projects
 
