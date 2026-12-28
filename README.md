@@ -11,7 +11,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 <p>
   <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-06b6d4?style=for-the-badge&labelColor=1b0b3b" alt="SkyWater 130nm">
   <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-7c3aed?style=for-the-badge&labelColor=1b0b3b" alt="RTL to GDSII">
-  <img src="https://img.shields.io/badge/Sky130%20layouts-2%20SoCs%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="2 SoCs and 3 crypto IPs">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-3%20SoCs%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="3 SoCs and 3 crypto IPs">
   <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
 </p>
 
@@ -67,6 +67,26 @@ It listens to a car's CAN bus, scores every frame with a hardware **Random Fores
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/CANBUS_IDS_SoC/blob/main/README_CANBUS_IDS_SOC_FULL_CHIP.md)
 
+## 🧠 CPU_RISC_V: a 5-stage RV32I processor, full chip on Sky130
+
+A classic IF, ID, EX, MEM, WB pipeline with forwarding, load-use stall, and flush, taken from RTL to a full-chip GDS with pad ring. Two on-chip SRAMs are loaded and read back over SPI.
+
+<p align="center">
+  <a href="https://github.com/KNguyen260404/CPU_RISC_V"><img src="assets/cpu_risc_v_chip.png" alt="Full-chip layout of CPU_RISC_V on Sky130 with 17 pads and two SRAM macros" width="70%"></a>
+</p>
+
+| | |
+|---|---|
+| **What is inside** | 5-stage RV32I pipeline, 2 KB instruction SRAM, 2 KB data SRAM, SPI debug bridge, power-on reset |
+| **Full chip** | 1695 × 1600 µm (2.71 mm²), 17 pads, fill, and seal ring |
+| **Timing** | 50 MHz, setup / hold WNS **+1.393 / +0.153 ns** over 9 corners |
+| **Power** | 11.0 mW at TT, from gate-level activity |
+| **RTL checks** | 1,000 random programs against a reference model, 37 of 37 RV32UI tests, 20 of 20 injected bugs caught |
+| **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; gate-level simulation through the pads passed |
+| **Still open** | No interrupts, CSRs, or multiply. Foundry signoff DRC. Not taped out |
+
+📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/CPU_RISC_V/blob/main/README_CPU_RISC_V_FULL_CHIP.md)
+
 ## 🔐 Crypto IP cores: RTL to GDSII on Sky130
 
 Three IPs, one gated flow. Each IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
@@ -88,7 +108,6 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 - **Open-Source RF IC Design** 🥉: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
 - **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
-- **[CPU_RISC_V](https://github.com/KNguyen260404/CPU_RISC_V)**: 5-stage pipelined RV32I processor, RTL to GDSII on SkyWater 130 nm. The core is signed off at 50 MHz; the full chip with pad ring is in progress.
 - **[Smart_parking_system_verilog](https://github.com/KNguyen260404/Smart_parking_system_verilog)**: digital parking controller in Verilog.
 
 ## 🛠️ Toolbox
