@@ -11,7 +11,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 <p>
   <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-06b6d4?style=for-the-badge&labelColor=1b0b3b" alt="SkyWater 130nm">
   <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-7c3aed?style=for-the-badge&labelColor=1b0b3b" alt="RTL to GDSII">
-  <img src="https://img.shields.io/badge/Sky130%20layouts-1%20SoC%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="1 SoC and 3 crypto IPs">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-2%20SoCs%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="2 SoCs and 3 crypto IPs">
   <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
 </p>
 
@@ -27,7 +27,7 @@ CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
 |---|---|
 | 🥉 **Third Prize**, university-level Student Scientific Research | [**DES_IP**](https://github.com/KNguyen260404/DES_IP): DES encryption IP core |
 | 🥉 **Third Prize**, university-level Student Scientific Research | *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools* |
-| 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars** |
+| 🌟 **Promising Project**, 2nd Smart City IC Design Contest | **CAN Bus Attack Detection Chip on Cars**, continued as [**CANBUS_IDS_SoC**](https://github.com/KNguyen260404/CANBUS_IDS_SoC) |
 | 🎓 **Graduation thesis, 9.2 / 10** | [**ASCON_IP**](https://github.com/KNguyen260404/ASCON_IP): *Research and Design of a High-Performance ASCON Encryption Core Using ASIC Technology*<br>(Nghiên cứu và thiết kế lõi mã hóa ASCON hiệu năng cao sử dụng công nghệ ASIC) |
 
 ## 🚀 Flagship: Raven, a RISC-V mixed-signal SoC on Sky130
@@ -46,6 +46,27 @@ The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools
 | **Verification** | Chip-level LVS clean; 0 antenna, 0 detail-route DRC; RTL-to-netlist LEC equivalent; gate-level simulation passed |
 | **Still open** | Foundry signoff DRC and waivers. Not taped out |
 
+## 🚗 CANBUS_IDS_SoC: a RISC-V SoC that detects attacks on the CAN bus
+
+It listens to a car's CAN bus, scores every frame with a hardware **Random Forest**, and raises an alarm when a CAN ID starts misbehaving. RTL to GDS on Sky130 with open-source tools.
+
+<p align="center">
+  <a href="https://github.com/KNguyen260404/CANBUS_IDS_SoC"><img src="assets/canbus_ids_soc.png" alt="Final layout of CANBUS_IDS_SoC on Sky130 with five SRAM macros" width="85%"></a>
+</p>
+
+| | |
+|---|---|
+| **What is inside** | PicoRV32 CPU, listen-only CAN receiver, 21-tree Random Forest engine, alert aggregator, 5 SRAM macros (8 KB), SPI flash, UART, GPIO |
+| **Die** | 1875 × 1077 µm (2.02 mm²), about 26,800 logic cells |
+| **Timing** | 50 MHz, setup / hold WNS **+0.850 / +0.113 ns** over 9 corners |
+| **Clock tree** | Built by hand across five macros: 228 buffers, 2.27 ns worst latency at SS |
+| **Power** | 20.4 mW at TT, from gate-level activity |
+| **Verification** | **0** DRC, LVS, and antenna errors; LEC equivalent; post-route netlist boots from flash and flags a real attack exactly like the RTL |
+| **Detection** | Early warning catches 311 of 318 attack bursts in the test set (Python model, matched by the RTL) |
+| **Still open** | No pad ring yet; clock skew at SS is 0.574 ns against a 0.40 ns target. Not taped out |
+
+📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/CANBUS_IDS_SoC/blob/main/README_CANBUS_IDS_SOC_FULL_CHIP.md)
+
 ## 🔐 Crypto IP cores: RTL to GDSII on Sky130
 
 Three IPs, one gated flow. Each IP ships RTL, testbench, SDC, GDS, LEF, LIB, SPEF, and a full report covering the algorithm, the architecture, and signoff.
@@ -63,7 +84,7 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 ## 🧩 More projects
 
 - **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
-- **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Related repo: [CANBUS_IDS_SoC](https://github.com/KNguyen260404/CANBUS_IDS_SoC), a hardware Random Forest for the same task.
+- **CAN Bus Security Chip for Smart Cities**: *Design of CAN Bus Attack Detection Chip on Cars.* Hardware-level CAN bus intrusion detection for automotive security. Continued as [CANBUS_IDS_SoC](https://github.com/KNguyen260404/CANBUS_IDS_SoC), above.
 - **Open-Source RF IC Design** 🥉: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
 - **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
