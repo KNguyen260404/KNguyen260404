@@ -88,7 +88,7 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 - **Open-Source RF IC Design** 🥉: *Research and Design of RF ICs for Wireless Applications Using Open Source Software Tools.*
 - **RF and analog circuit library**: 30 RF topics at transistor level, including LNAs, mixers, VCOs, PAs, and PLLs.
 - **Physical Design knowledge base**: 690 questions and answers across 19 areas, from floorplan to ECO, plus lessons learned from real bugs.
-- **[CPU_32bit_verilog](https://github.com/KNguyen260404/CPU_32bit_verilog)**: 5-stage pipelined RV32I processor.
+- **[CPU_RISC_V](https://github.com/KNguyen260404/CPU_RISC_V)**: 5-stage pipelined RV32I processor, RTL to GDSII on SkyWater 130 nm. The core is signed off at 50 MHz; the full chip with pad ring is in progress.
 - **[Smart_parking_system_verilog](https://github.com/KNguyen260404/Smart_parking_system_verilog)**: digital parking controller in Verilog.
 
 ## 🛠️ Toolbox
