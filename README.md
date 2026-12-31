@@ -35,7 +35,7 @@ CMOS circuits, digital systems, computer architecture, and the ASIC / FPGA flow.
 The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools, from RTL to a full-chip GDS with pad ring. Every analog block was designed from the transistor up.
 
 <p align="center">
-  <img src="assets/raven_chip.png" alt="Full-chip layout of Raven on Sky130 with 51 pads" width="85%">
+  <a href="https://github.com/KNguyen260404/RAVEN_MIXED_SIGNAL_SoC"><img src="assets/raven_chip.png" alt="Full-chip layout of Raven on Sky130 with 51 pads" width="85%"></a>
 </p>
 
 | | |
@@ -45,6 +45,8 @@ The efabless Raven SoC, rebuilt on an open 130 nm process with open-source tools
 | **Timing** | 50 MHz, setup and hold met at all 9 corners |
 | **Verification** | Chip-level LVS clean; 0 antenna, 0 detail-route DRC; RTL-to-netlist LEC equivalent; gate-level simulation passed |
 | **Still open** | Foundry signoff DRC and waivers. Not taped out |
+
+📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/RAVEN_MIXED_SIGNAL_SoC/blob/main/README.md)
 
 ## 🚗 CANBUS_IDS_SoC: a RISC-V SoC that detects attacks on the CAN bus
 
@@ -100,11 +102,11 @@ A RISC-V SoC with a CNN accelerator that classifies each eye image as open or cl
 | | |
 |---|---|
 | **What is inside** | PicoRV32, INT8 CNN accelerator as a hard macro, 12 KB SRAM, SPI flash and image input, photodiode TIA, 8-bit ADC and DAC, bandgap, LDO, PLL, crystal and RC oscillators |
-| **Full chip** | 2030 × 2951 µm (5.99 mm²), 54 pads |
+| **Full chip** | 2030 × 2951 µm (5.99 mm²), 54 pads, fill, and seal ring |
 | **CNN** | 5,448 weights, 97.99% of images correct on 6 people never used for training, 4.07 ms per image at 50 MHz |
 | **Timing** | 50 MHz, setup / hold WNS **+0.456 / +0.153 ns** over 9 corners, measured through the pads |
 | **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; the post-route netlist boots from flash through the pads and matches the RTL |
-| **Still open** | Metal fill in progress. Analog blocks checked one by one, not as a full transistor-level loop. SRAM input slews exceed the library table at SS. No SDF simulation or dynamic IR drop. Not taped out |
+| **Still open** | Timing with metal fill is estimated by scaling wire capacitance. Analog blocks checked one by one, not as a full transistor-level loop. SRAM input slews exceed the library table at SS. No SDF simulation or dynamic IR drop. Not taped out |
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/DROWSINESS_MIXED_SIGNAL_SoC/blob/main/README.md)
 
