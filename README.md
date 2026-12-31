@@ -106,7 +106,7 @@ A RISC-V SoC with a CNN accelerator that classifies each eye image as open or cl
 | **CNN** | 5,448 weights, 97.99% of images correct on 6 people never used for training, 4.07 ms per image at 50 MHz |
 | **Timing** | 50 MHz, setup / hold WNS **+0.456 / +0.153 ns** over 9 corners, measured through the pads |
 | **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; the post-route netlist boots from flash through the pads and matches the RTL |
-| **Still open** | Timing with metal fill is estimated by scaling wire capacitance. Analog blocks checked one by one, not as a full transistor-level loop. SRAM input slews exceed the library table at SS. No SDF simulation or dynamic IR drop. Not taped out |
+| **Still open** | Setup margin with metal fill is thin: +0.056 ns at the slow corner. Analog blocks checked one by one, not as a full transistor-level loop. SRAM input slews exceed the library table at SS. No SDF simulation or dynamic IR drop. Not taped out |
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/DROWSINESS_MIXED_SIGNAL_SoC/blob/main/README.md)
 
