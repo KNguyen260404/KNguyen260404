@@ -11,7 +11,7 @@ I turn RTL into layouts, then try hard to prove they are right. My focus is **Sy
 <p>
   <img src="https://img.shields.io/badge/PDK-SkyWater%20130nm-06b6d4?style=for-the-badge&labelColor=1b0b3b" alt="SkyWater 130nm">
   <img src="https://img.shields.io/badge/Flow-RTL%20to%20GDSII-7c3aed?style=for-the-badge&labelColor=1b0b3b" alt="RTL to GDSII">
-  <img src="https://img.shields.io/badge/Sky130%20layouts-3%20SoCs%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="3 SoCs and 3 crypto IPs">
+  <img src="https://img.shields.io/badge/Sky130%20layouts-5%20SoCs%20%2B%203%20crypto%20IPs-c026d3?style=for-the-badge&labelColor=1b0b3b" alt="5 SoCs and 3 crypto IPs">
   <img src="https://img.shields.io/badge/Physical%20Design%20notes-690%20Q%26A-db2777?style=for-the-badge&labelColor=1b0b3b" alt="690 Physical Design Q and A">
 </p>
 
@@ -88,6 +88,25 @@ The CPU writes one descriptor address; the hardware reads SRAM, runs **Ascon-AEA
 | **Still open** | Setup margin is thin. SRAM timing at SS and FF is scaled from the TT library. No SDF simulation or dynamic IR drop. Not taped out |
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/ASCON_DMA_SoC/blob/main/README.md)
+
+## 😴 DROWSINESS_MIXED_SIGNAL_SoC: driver drowsiness detection, full chip on Sky130
+
+A RISC-V SoC with a CNN accelerator that classifies each eye image as open or closed, and firmware that turns the results into a drowsiness level and an alarm. The analog side measures ambient light and adjusts the infrared LED.
+
+<p align="center">
+  <a href="https://github.com/KNguyen260404/DROWSINESS_MIXED_SIGNAL_SoC"><img src="assets/drowsiness_soc.png" alt="Full-chip layout of DROWSINESS_MIXED_SIGNAL_SoC on Sky130 with 54 pads, six SRAM macros, a CNN macro, and an analog strip" width="85%"></a>
+</p>
+
+| | |
+|---|---|
+| **What is inside** | PicoRV32, INT8 CNN accelerator as a hard macro, 12 KB SRAM, SPI flash and image input, photodiode TIA, 8-bit ADC and DAC, bandgap, LDO, PLL, crystal and RC oscillators |
+| **Full chip** | 2030 × 2951 µm (5.99 mm²), 54 pads |
+| **CNN** | 5,448 weights, 97.99% of images correct on 6 people never used for training, 4.07 ms per image at 50 MHz |
+| **Timing** | 50 MHz, setup / hold WNS **+0.456 / +0.153 ns** over 9 corners, measured through the pads |
+| **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; the post-route netlist boots from flash through the pads and matches the RTL |
+| **Still open** | Metal fill in progress. Analog blocks checked one by one, not as a full transistor-level loop. SRAM input slews exceed the library table at SS. No SDF simulation or dynamic IR drop. Not taped out |
+
+📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/DROWSINESS_MIXED_SIGNAL_SoC/blob/main/README.md)
 
 ## 🧠 CPU_RISC_V: a 5-stage RV32I processor, full chip on Sky130
 
