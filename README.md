@@ -68,6 +68,27 @@ It listens to a car's CAN bus, scores every frame with a hardware **Random Fores
 
 📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/CANBUS_IDS_SoC/blob/main/README_CANBUS_IDS_SOC_FULL_CHIP.md)
 
+## 🔗 ASCON_DMA_SoC: a RISC-V SoC with DMA-fed authenticated encryption
+
+The CPU writes one descriptor address; the hardware reads SRAM, runs **Ascon-AEAD128** (NIST SP 800-232), stores the result and tag, then raises an interrupt. RTL to GDS on Sky130 with open-source tools.
+
+<p align="center">
+  <a href="https://github.com/KNguyen260404/ASCON_DMA_SoC"><img src="assets/ascon_dma_soc.png" alt="Full-chip layout of ASCON_DMA_SoC on Sky130 with 28 pads and four SRAM macros" width="85%"></a>
+</p>
+
+| | |
+|---|---|
+| **What is inside** | PicoRV32 CPU, descriptor-based DMA, Ascon-AEAD128 engine, 8 KB SRAM on a 128-bit bus (4 macros), SPI flash, UART, GPIO |
+| **Full chip** | 2516 × 2040 µm (5.13 mm²), 28 pads, metal fill |
+| **SoC core** | 1769 × 1463 µm (2.59 mm²), about 48,200 logic cells |
+| **Speed** | 1,024 bytes encrypted in 430 clocks, against 474,216 clocks for C code on the same CPU |
+| **Timing** | 50 MHz, setup / hold WNS **+0.061 / +0.066 ns** over 9 corners, measured through the pads; about +0.004 / +0.070 ns once metal fill is counted (estimate) |
+| **Power** | 27.9 mW at TT with the DMA running, from gate-level activity |
+| **Verification** | Chip-level LVS clean; 0 antenna; 0 DRC outside the PDK SRAM and pad cells; LEC equivalent; the post-route netlist boots from flash through the pads and matches the RTL |
+| **Still open** | Setup margin is thin. SRAM timing at SS and FF is scaled from the TT library. No SDF simulation or dynamic IR drop. Not taped out |
+
+📄 [Full report (in Vietnamese)](https://github.com/KNguyen260404/ASCON_DMA_SoC/blob/main/README.md)
+
 ## 🧠 CPU_RISC_V: a 5-stage RV32I processor, full chip on Sky130
 
 A classic IF, ID, EX, MEM, WB pipeline with forwarding, load-use stall, and flush, taken from RTL to a full-chip GDS with pad ring. Two on-chip SRAMs are loaded and read back over SPI.
