@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner_chip.png" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
+  <img src="assets/header.svg" alt="Khoi Nguyen: Physical Design, Synthesis, Digital IC Design" width="100%">
 </p>
 
 <img src="assets/mascot.svg" align="right" width="200" alt="Chip mascot">
