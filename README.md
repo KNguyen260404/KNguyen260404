@@ -144,6 +144,34 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 
 📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md) · [AES](https://github.com/KNguyen260404/AES_IP/blob/main/README_AES_FULL_IP_CORE.md)
 
+## ⚙️ My flows: from RTL to GDS
+
+### OpenLane_Custom_FLow: OpenLane with the working style of a commercial flow
+
+My own layer on top of **LibreLane**, used on Sky130. It splits the run into the stages a PnR engineer expects, checks each one before the next starts, and creates separate signoff folders from the PnR result.
+
+<p align="center">
+  <a href="https://github.com/KNguyen260404/OpenLane_Custom_FLow"><img src="assets/flow_reports_timing.gif" alt="Animated timing paths running over the routed DES core, failing paths in pink, then the squares that most failing paths cross" width="85%"></a>
+</p>
+<p align="center"><i>203 real setup paths of my DES core, drawn along the routed wires by arrival time. All of them meet timing at 10 ns; the animation estimates what would fail at 7 ns.</i></p>
+
+| | |
+|---|---|
+| **PnR stages** | synthesis, init, floorplan, place_opt, cts, cts_opto, route_auto, route_opt, chip_finish, fill_drc, write_data |
+| **Signoff** | `vcreate_rcx`, `vcreate_sta`, `vcreate_pv`, `vcreate_fv`: extraction, STA at 9 corners, DRC / LVS / antenna, and LEC |
+| **Faster signoff** | Independent checks run in parallel: ASCON 239 → **121 s**, CNN with 5 SRAMs 939 → **480 s**, with identical results |
+| **Hierarchical design** | TOP and SUB exchange budgets, LEF, LIB, and SPEF; the TOP is signed off with flat STA |
+| **Tried on** | DES from RTL to signoff, an 8-bit PWM, and a TOP with two instances of a hardened SUB |
+| **Still open** | The `.csh` wrappers have run for real only up to `init`, and the OpenROAD GUI command `reports_timing` only against a mock. The path animation above uses real reports |
+
+📄 [Beginner guide, from installation to signoff (in Vietnamese)](https://github.com/KNguyen260404/OpenLane_Custom_FLow#readme) · [Test results](https://github.com/KNguyen260404/OpenLane_Custom_FLow/blob/main/Testing_New_Flow.md)
+
+### CHIPYARD_GUIDE: the Chipyard flow, explained in Vietnamese
+
+**Chisel → Verilog → Verilator → Hammer → Yosys / OpenROAD → GDS.** A study guide to UC Berkeley's Chipyard, written from its documentation: Rocket Chip, Configs, TileLink, adding your own IP, simulation, and the Hammer VLSI flow. I have not run the flow yet; the SoC below will be my first design with it.
+
+📄 [Read the guide (in Vietnamese)](https://github.com/KNguyen260404/CHIPYARD_GUIDE#readme)
+
 ## 🌐 CHIPYARD_BIGSOC: a 13-core RISC-V SoC with a network-on-chip, through the full Chipyard flow
 
 **Status: planning. No layout yet.** The goal is to rebuild every block of this reference SoC and take it through the complete **Chipyard** flow on Sky130: **Chisel → Verilator → Hammer → Yosys → OpenROAD → GDS**. The floorplan will be my own.
