@@ -144,6 +144,27 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 
 📄 Full reports (in Vietnamese): [ASCON](https://github.com/KNguyen260404/ASCON_IP/blob/main/README_ASCON_FULL_IP_CORE.md) · [DES](https://github.com/KNguyen260404/DES_IP/blob/main/README_DES_FULL_IP_CORE.md) · [AES](https://github.com/KNguyen260404/AES_IP/blob/main/README_AES_FULL_IP_CORE.md)
 
+## 🌐 CHIPYARD_BIGSOC: a 13-core RISC-V SoC with a network-on-chip, through the full Chipyard flow
+
+**Status: planning. No layout yet.** The goal is to rebuild every block of this reference SoC and take it through the complete **Chipyard** flow on Sky130: **Chisel → Verilator → Hammer → Yosys → OpenROAD → GDS**. The floorplan will be my own.
+
+<p align="center">
+  <img src="assets/chipyard_bigsoc_reference.png" alt="Reference block diagram: 2 big, 3 medium and 8 small cores, 4 L2 banks, accelerators and I/O joined by a network-on-chip" width="70%">
+</p>
+<p align="center"><i>Reference diagram from the <a href="https://constellation.readthedocs.io/en/latest/index.html">Constellation</a> documentation (UC Berkeley), not my layout.</i></p>
+
+| | |
+|---|---|
+| **Planned blocks** | 2 big, 3 medium, and 8 small Rocket cores, 4 L2 banks, ML, DSP, and crypto accelerators, NIC, JTAG debug |
+| **Planned interconnect** | Constellation network-on-chip, 42 routers |
+| **Flow** | Chipyard with Hammer: Yosys, OpenROAD, KLayout, Magic, Netgen |
+| **Full chip** | N/A |
+| **Timing** | N/A |
+| **Power** | N/A |
+| **Verification** | N/A |
+
+📄 [My guide to Chipyard (in Vietnamese)](https://github.com/KNguyen260404/CHIPYARD_GUIDE)
+
 ## 🧩 More projects
 
 - **High-Performance Cryptography on GPU**: *Implementation of High-Performance ASCON Security Algorithm for Facial Security Video Streaming System on Tensor Core-Integrated GPU.* Lightweight cryptography, CUDA and Tensor Core optimization, secure video streaming.
