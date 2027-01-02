@@ -181,9 +181,9 @@ All three IPs are complete: **0** DRC, LVS, and antenna errors, **LEC equivalent
 My own layer on top of **LibreLane**, used on Sky130. It splits the run into the stages a PnR engineer expects, checks each one before the next starts, and creates separate signoff folders from the PnR result.
 
 <p align="center">
-  <a href="https://github.com/KNguyen260404/OpenLane_Custom_FLow"><img src="assets/flow_reports_timing.gif" alt="Animated timing paths running over the routed DES core, failing paths in pink, then the squares that most failing paths cross" width="85%"></a>
+  <a href="https://github.com/KNguyen260404/OpenLane_Custom_FLow"><img src="assets/flow_rtl_to_gds.gif" alt="Animated layout of the DES core after each stage of the flow, from floorplan to GDS" width="85%"></a>
 </p>
-<p align="center"><i>203 real setup paths of my DES core, drawn along the routed wires by arrival time. All of them meet timing at 10 ns; the animation estimates what would fail at 7 ns.</i></p>
+<p align="center"><i>The real layout of my DES core, captured after each stage of this flow.</i></p>
 
 | | |
 |---|---|
@@ -192,7 +192,7 @@ My own layer on top of **LibreLane**, used on Sky130. It splits the run into the
 | **Faster signoff** | Independent checks run in parallel: ASCON 239 → **121 s**, CNN with 5 SRAMs 939 → **480 s**, with identical results |
 | **Hierarchical design** | TOP and SUB exchange budgets, LEF, LIB, and SPEF; the TOP is signed off with flat STA |
 | **Tried on** | DES from RTL to signoff, an 8-bit PWM, and a TOP with two instances of a hardened SUB |
-| **Still open** | The `.csh` wrappers have run for real only up to `init`, and the OpenROAD GUI command `reports_timing` only against a mock. The path animation above uses real reports |
+| **Still open** | The `.csh` wrappers have run for real only up to `init`, and the OpenROAD GUI command `reports_timing` only against a mock |
 
 📄 [Beginner guide, from installation to signoff (in Vietnamese)](https://github.com/KNguyen260404/OpenLane_Custom_FLow#readme) · [Test results](https://github.com/KNguyen260404/OpenLane_Custom_FLow/blob/main/Testing_New_Flow.md)
 
